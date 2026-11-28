@@ -1,0 +1,399 @@
+[
+  {
+    "ticker": "QQQ",
+    "strategy": "TEMA",
+    "best_params": {
+      "ema1": 4,
+      "ema2": 143,
+      "ema3": 106
+    },
+    "is_metrics": {
+      "total_return": 1.3391335117175405,
+      "annualized_return": 0.21908272047911792,
+      "max_drawdown": -0.17770852918823654,
+      "volatility": 0.1798474612885308,
+      "sharpe_ratio": 1.1920201799087076,
+      "sortino_ratio": 1.6936334105155382,
+      "ulcer_index": 0.05545836469858267,
+      "total_trades": 9,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 6.855419806519263,
+      "expectancy": 0.11972888694377914,
+      "avg_win_amount": 0.20133788988184387,
+      "avg_loss_amount": 0.04348911893235033,
+      "payoff_ratio": 4.629615288252581,
+      "winning_streak": 3,
+      "losing_streak": 2,
+      "trades_per_year": 2.098057354301573
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "EMA_DUAL",
+    "best_params": {
+      "fast": 5,
+      "slow": 80
+    },
+    "is_metrics": {
+      "total_return": 0.682162956919914,
+      "annualized_return": 0.12889563815797955,
+      "max_drawdown": -0.2046231250302507,
+      "volatility": 0.16627852023833506,
+      "sharpe_ratio": 0.8127094001221545,
+      "sortino_ratio": 1.1180648901633852,
+      "ulcer_index": 0.08257940378687237,
+      "total_trades": 17,
+      "win_rate": 47.05882352941176,
+      "profit_factor": 2.986280416929676,
+      "expectancy": 0.03603558778538033,
+      "avg_win_amount": 0.10314011677020557,
+      "avg_loss_amount": 0.023612882423353194,
+      "payoff_ratio": 4.367959612935681,
+      "winning_streak": 3,
+      "losing_streak": 4,
+      "trades_per_year": 3.9629972247918595
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "SMA_DUAL",
+    "best_params": {
+      "fast": 10,
+      "slow": 100
+    },
+    "is_metrics": {
+      "total_return": 0.7874767582743647,
+      "annualized_return": 0.1449898800527265,
+      "max_drawdown": -0.1831800463733575,
+      "volatility": 0.17374763220900716,
+      "sharpe_ratio": 0.866635416255209,
+      "sortino_ratio": 1.199158301823781,
+      "ulcer_index": 0.0791792090696955,
+      "total_trades": 9,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 5.275413565341307,
+      "expectancy": 0.07852712226019591,
+      "avg_win_amount": 0.13580211734688633,
+      "avg_loss_amount": 0.03602286791318494,
+      "payoff_ratio": 3.7698863309320414,
+      "winning_streak": 3,
+      "losing_streak": 2,
+      "trades_per_year": 2.098057354301573
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "MACD",
+    "best_params": {
+      "fast": 16,
+      "slow": 26,
+      "signal": 9
+    },
+    "is_metrics": {
+      "total_return": 0.624625174992151,
+      "annualized_return": 0.1197736682261148,
+      "max_drawdown": -0.28420539033958647,
+      "volatility": 0.16538401385907808,
+      "sharpe_ratio": 0.7667499364471136,
+      "sortino_ratio": 1.109329841046457,
+      "ulcer_index": 0.1019182210138408,
+      "total_trades": 40,
+      "win_rate": 55.00000000000001,
+      "profit_factor": 1.7003862280984245,
+      "expectancy": 0.0140099204110424,
+      "avg_win_amount": 0.051374316332313534,
+      "avg_loss_amount": 0.03165767460384455,
+      "payoff_ratio": 1.6228076438082593,
+      "winning_streak": 6,
+      "losing_streak": 5,
+      "trades_per_year": 9.324699352451434
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "STC_REGIME",
+    "best_params": {
+      "fast_length": 34,
+      "slow_length": 50,
+      "cycle_length": 10,
+      "entry_level": 20,
+      "exit_level": 80
+    },
+    "is_metrics": {
+      "total_return": 0.7031583981071964,
+      "annualized_return": 0.13216465652310494,
+      "max_drawdown": -0.1754580632927326,
+      "volatility": 0.15634822398027035,
+      "sharpe_ratio": 0.8722046426305399,
+      "sortino_ratio": 1.2663856283134347,
+      "ulcer_index": 0.06016421670535153,
+      "total_trades": 15,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 3.1440617614893047,
+      "expectancy": 0.03974754119121295,
+      "avg_win_amount": 0.07947880703862399,
+      "avg_loss_amount": 0.03971499050360912,
+      "payoff_ratio": 2.0012294106277406,
+      "winning_streak": 4,
+      "losing_streak": 2,
+      "trades_per_year": 3.496762257169288
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "SCHAFF_STC",
+    "best_params": {
+      "fast_length": 34,
+      "slow_length": 50,
+      "cycle_length": 6
+    },
+    "is_metrics": {
+      "total_return": 0.58543003345711,
+      "annualized_return": 0.1134168357633385,
+      "max_drawdown": -0.2527206643386033,
+      "volatility": 0.15778949196000291,
+      "sharpe_ratio": 0.7598770525492606,
+      "sortino_ratio": 1.092070224647904,
+      "ulcer_index": 0.08833872549693646,
+      "total_trades": 50,
+      "win_rate": 57.99999999999999,
+      "profit_factor": 1.6392770214111674,
+      "expectancy": 0.010342003844242949,
+      "avg_win_amount": 0.03779798651847404,
+      "avg_loss_amount": 0.027573400801123794,
+      "payoff_ratio": 1.3708133715930146,
+      "winning_streak": 5,
+      "losing_streak": 4,
+      "trades_per_year": 11.655874190564292
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "BB_BOUNCE",
+    "best_params": {
+      "period": 30,
+      "std": 2.0
+    },
+    "is_metrics": {
+      "total_return": 0.3189867532328445,
+      "annualized_return": 0.06667016365495493,
+      "max_drawdown": -0.22417720457949764,
+      "volatility": 0.1693878762907166,
+      "sharpe_ratio": 0.46627041920346235,
+      "sortino_ratio": 0.6674207068043931,
+      "ulcer_index": 0.056069115462358814,
+      "total_trades": 13,
+      "win_rate": 69.23076923076923,
+      "profit_factor": 3.252155738882559,
+      "expectancy": 0.022421086214223493,
+      "avg_win_amount": 0.045821925061272265,
+      "avg_loss_amount": 0.030230801191636233,
+      "payoff_ratio": 1.515736376644544,
+      "winning_streak": 4,
+      "losing_streak": 2,
+      "trades_per_year": 3.030527289546716
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "BB_SQUEEZE_OG",
+    "best_params": {
+      "period": 30,
+      "std": 1.5
+    },
+    "is_metrics": {
+      "total_return": 0.25058461049635194,
+      "annualized_return": 0.053510229328261216,
+      "max_drawdown": -0.1349348841288679,
+      "volatility": 0.11034084930032802,
+      "sharpe_ratio": 0.5277447590127968,
+      "sortino_ratio": 0.7365809285966939,
+      "ulcer_index": 0.05832059769572141,
+      "total_trades": 12,
+      "win_rate": 50.0,
+      "profit_factor": 2.584892793840612,
+      "expectancy": 0.01996580390289401,
+      "avg_win_amount": 0.060716951607788276,
+      "avg_loss_amount": 0.020785343802000245,
+      "payoff_ratio": 2.921142521681324,
+      "winning_streak": 3,
+      "losing_streak": 3,
+      "trades_per_year": 2.7974098057354304
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "BB_SQUEEZE",
+    "best_params": {
+      "period": 10,
+      "std": 1.5
+    },
+    "is_metrics": {
+      "total_return": -0.11327476209547982,
+      "annualized_return": -0.027636340893492983,
+      "max_drawdown": -0.1244061778971689,
+      "volatility": 0.03893678021443914,
+      "sharpe_ratio": -0.7003048911571904,
+      "sortino_ratio": -0.9252517617114057,
+      "ulcer_index": 0.07489063689599161,
+      "total_trades": 11,
+      "win_rate": 36.36363636363637,
+      "profit_factor": 0.21558184333196825,
+      "expectancy": -0.010709969504400322,
+      "avg_win_amount": 0.008245508467780865,
+      "avg_loss_amount": 0.02154167120278957,
+      "payoff_ratio": 0.38277013840565444,
+      "winning_streak": 2,
+      "losing_streak": 3,
+      "trades_per_year": 2.5642923219241442
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "GOLDEN_CROSS",
+    "best_params": {
+      "fast": 50,
+      "slow": 200
+    },
+    "is_metrics": {
+      "total_return": 0.7647151475289076,
+      "annualized_return": 0.1415742531426587,
+      "max_drawdown": -0.28559365215005483,
+      "volatility": 0.21170469278244755,
+      "sharpe_ratio": 0.7320474089748168,
+      "sortino_ratio": 1.0183598412972037,
+      "ulcer_index": 0.0903027694131254,
+      "total_trades": 2,
+      "win_rate": 100.0,
+      "profit_factor": Infinity,
+      "expectancy": 0.33720940957816725,
+      "avg_win_amount": 0.33720940957816725,
+      "avg_loss_amount": 0.0,
+      "payoff_ratio": Infinity,
+      "winning_streak": 2,
+      "losing_streak": 0,
+      "trades_per_year": 0.4662349676225717
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "SMA200_REGIME",
+    "best_params": {
+      "period": 200
+    },
+    "is_metrics": {
+      "total_return": 0.6191463761510378,
+      "annualized_return": 0.11889221430787944,
+      "max_drawdown": -0.246686723953646,
+      "volatility": 0.18255306084055414,
+      "sharpe_ratio": 0.7074246248825421,
+      "sortino_ratio": 0.9519500918753455,
+      "ulcer_index": 0.11829458089089569,
+      "total_trades": 13,
+      "win_rate": 23.076923076923077,
+      "profit_factor": 2.8627582617670364,
+      "expectancy": 0.05355386583831699,
+      "avg_win_amount": 0.31034130952321853,
+      "avg_loss_amount": 0.02348236726715349,
+      "payoff_ratio": 13.215929467099157,
+      "winning_streak": 1,
+      "losing_streak": 6,
+      "trades_per_year": 3.030527289546716
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "DONCHIAN",
+    "best_params": {
+      "entry_period": 15,
+      "exit_period": 5
+    },
+    "is_metrics": {
+      "total_return": 0.6075606825287898,
+      "annualized_return": 0.11702069636197843,
+      "max_drawdown": -0.17954562119086792,
+      "volatility": 0.13571399914339816,
+      "sharpe_ratio": 0.883502482715379,
+      "sortino_ratio": 1.27119504450594,
+      "ulcer_index": 0.05418590629080452,
+      "total_trades": 28,
+      "win_rate": 60.71428571428571,
+      "profit_factor": 2.186235494618636,
+      "expectancy": 0.01821583191031206,
+      "avg_win_amount": 0.048826606957680284,
+      "avg_loss_amount": 0.029091729526529744,
+      "payoff_ratio": 1.6783672800599094,
+      "winning_streak": 7,
+      "losing_streak": 3,
+      "trades_per_year": 6.527289546716004
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "SUPERTREND",
+    "best_params": {
+      "atr_period": 20,
+      "multiplier": 2.0
+    },
+    "is_metrics": {
+      "total_return": 0.8597195592059783,
+      "annualized_return": 0.15561431666783276,
+      "max_drawdown": -0.3126926421154509,
+      "volatility": 0.17766676373103413,
+      "sharpe_ratio": 0.9031815711037706,
+      "sortino_ratio": 1.2934113107417715,
+      "ulcer_index": 0.11782459316375109,
+      "total_trades": 29,
+      "win_rate": 48.275862068965516,
+      "profit_factor": 1.8137807581387149,
+      "expectancy": 0.024846750591607732,
+      "avg_win_amount": 0.09018695971919691,
+      "avg_loss_amount": 0.03613744459414218,
+      "payoff_ratio": 2.4956651122424987,
+      "winning_streak": 4,
+      "losing_streak": 6,
+      "trades_per_year": 6.76040703052729
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  },
+  {
+    "ticker": "QQQ",
+    "strategy": "DOUBLE_KAMA",
+    "best_params": {
+      "fast": 5,
+      "slow": 60
+    },
+    "is_metrics": {
+      "total_return": 0.6058575125681467,
+      "annualized_return": 0.11674470010992932,
+      "max_drawdown": -0.20288021979660886,
+      "volatility": 0.1454346746182697,
+      "sharpe_ratio": 0.8323977069701924,
+      "sortino_ratio": 1.135407618578413,
+      "ulcer_index": 0.08313544534803333,
+      "total_trades": 10,
+      "win_rate": 70.0,
+      "profit_factor": 2.9893397759669535,
+      "expectancy": 0.05304854455319902,
+      "avg_win_amount": 0.10168578616753841,
+      "avg_loss_amount": 0.060438352546926255,
+      "payoff_ratio": 1.6824711773635184,
+      "winning_streak": 5,
+      "losing_streak": 2,
+      "trades_per_year": 2.3311748381128585
+    },
+    "selected_by": "IS_SHARPE_ONLY"
+  }
+]

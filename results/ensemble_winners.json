@@ -1,0 +1,77 @@
+[
+  {
+    "ticker": "QQQ",
+    "logic": "OR_EVENT",
+    "ensemble": "TEMA OR EMA_DUAL OR STC_REGIME",
+    "ensemble_detail": "TEMA(4,143,106) OR EMA_DUAL(5,80) OR STC_REGIME(34,50,10,20,80)",
+    "members": [
+      {
+        "strategy": "TEMA",
+        "params": {
+          "ema1": 4,
+          "ema2": 143,
+          "ema3": 106
+        }
+      },
+      {
+        "strategy": "EMA_DUAL",
+        "params": {
+          "fast": 5,
+          "slow": 80
+        }
+      },
+      {
+        "strategy": "STC_REGIME",
+        "params": {
+          "fast_length": 34,
+          "slow_length": 50,
+          "cycle_length": 10,
+          "entry_level": 20,
+          "exit_level": 80
+        }
+      }
+    ],
+    "IS_Sharpe": 1.3768,
+    "OOS_Sharpe": 1.4385,
+    "OOS_Total_Return": 0.8373088267356152,
+    "OOS_MaxDD": -0.09427616216255819,
+    "OOS_Trades": 18,
+    "Boruta_Score": 84.0,
+    "Boruta_Flag": "STRONG",
+    "Sens_Global": "MED",
+    "Sens_Score": "0/10 HIGH"
+  },
+  {
+    "ticker": "QQQ",
+    "logic": "AND_STATE",
+    "ensemble": "TEMA AND MACD",
+    "ensemble_detail": "TEMA(4,143,106) AND MACD(16,26,9)",
+    "members": [
+      {
+        "strategy": "TEMA",
+        "params": {
+          "ema1": 4,
+          "ema2": 143,
+          "ema3": 106
+        }
+      },
+      {
+        "strategy": "MACD",
+        "params": {
+          "fast": 16,
+          "slow": 26,
+          "signal": 9
+        }
+      }
+    ],
+    "IS_Sharpe": 1.0922,
+    "OOS_Sharpe": 0.8555,
+    "OOS_Total_Return": 0.2943646071009667,
+    "OOS_MaxDD": -0.10321214893145714,
+    "OOS_Trades": 21,
+    "Boruta_Score": 62.0,
+    "Boruta_Flag": "ACCEPTABLE",
+    "Sens_Global": "MED",
+    "Sens_Score": "0/6 HIGH"
+  }
+]

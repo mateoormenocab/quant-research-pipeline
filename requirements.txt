@@ -1,0 +1,8 @@
+vectorbt==0.28.1
+TA-Lib>=0.6
+pandas==2.3.2
+numpy==2.3.2
+plotly<6
+yfinance==1.8.0
+matplotlib==3.11.2
+jupyterlab

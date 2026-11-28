@@ -1,0 +1,272 @@
+//@version=6
+// ============================================================================
+//  GENERATED FILE - DO NOT EDIT STRATEGY LOGIC MANUALLY
+// ----------------------------------------------------------------------------
+//  BORUTA v1.4
+//  run_id            : qqq_showcase
+//  logic             : AND_STATE
+//  ticker            : QQQ
+//  ensemble          : TEMA AND MACD
+//  members           : TEMA(4,143,106) AND MACD(16,26,9)
+//  params frozen from Python IS Grid winners -- never re-optimised here
+//  Source            : results/ensemble_winners.json
+//  Exporter          : 03_tradingview_export.ipynb
+//  Generated         : 2026-11-26 21:23:40
+//  Timeframe         : 1D  (daily research)
+//
+//  execution         : state intersection -> transition -> one-bar delay
+//
+//  Research costs: fee 0.0005 and slippage 0.0005 per side. Pine models their
+//  combined effect as 0.1% commission. The table shows frozen QQQ metrics.
+// ============================================================================
+
+strategy(
+     title                 = "QQQ - BORUTA v1.4 AND_STATE (TEMA AND MACD)",
+     shorttitle            = "QQQ B14 AND",
+     overlay               = true,
+     initial_capital       = 100000,
+     default_qty_type      = strategy.percent_of_equity,
+     default_qty_value     = 100,
+     pyramiding            = 0,
+     process_orders_on_close = true,
+     calc_on_every_tick    = false,
+     commission_type       = strategy.commission.percent,
+     commission_value      = 0.1)
+
+// ---------------------------------------------------------------- frozen ---
+RESEARCH_START = timestamp("2018-01-02T00:00:00")
+
+inResearch = time >= RESEARCH_START
+tradingOn  = inResearch
+
+// Research bars since the start date, used for indicator warmup.
+var int rbi = -1
+if inResearch
+    rbi := rbi + 1
+
+f_ema_vbt(float src, int len) =>
+    float com         = (len - 1) / 2.0
+    float alpha       = 1.0 / (1.0 + com)
+    float oldWtFactor = 1.0 - alpha
+    var float e     = na
+    var float oldWt = 1.0
+    var int   n     = 0
+    if inResearch
+        n := n + 1
+        if n == 1
+            e     := src
+            oldWt := 1.0
+        else
+            oldWt := oldWt * oldWtFactor
+            if e != src
+                e := ((oldWt * e) + (alpha * src)) / (oldWt + alpha)
+            oldWt := 1.0
+    n >= len ? e : na
+
+f_ema_seeded(float src, int len) =>
+    a = 2.0 / (len + 1.0)
+    var float e = na
+    var float acc = 0.0
+    var int   n = 0
+    float out = na
+    if inResearch and not na(src)
+        n := n + 1
+        if n < len
+            acc := acc + src
+        else if n == len
+            acc := acc + src
+            e := acc / len
+            out := e
+        else
+            e := (src - e) * a + e
+            out := e
+    out
+
+f_ema_seeded_from(float src, int len, int startIdx) =>
+    a = 2.0 / (len + 1.0)
+    var float e = na
+    var float acc = 0.0
+    var int   n = 0
+    float out = na
+    if inResearch and rbi >= startIdx and not na(src)
+        n := n + 1
+        if n < len
+            acc := acc + src
+        else if n == len
+            acc := acc + src
+            e := acc / len
+            out := e
+        else
+            e := (src - e) * a + e
+            out := e
+    out
+
+f_up(float a, float b) =>
+    var bool wasBelow   = false
+    var int  crossedAgo = -1
+    bool res = false
+    if na(a) or na(b)
+        crossedAgo := -1
+        wasBelow   := false
+    else if a > b
+        if wasBelow
+            crossedAgo := crossedAgo + 1
+            res := crossedAgo == 0
+    else if a == b
+        crossedAgo := -1
+    else
+        crossedAgo := -1
+        wasBelow   := true
+    res
+
+f_dn(float a, float b) =>
+    var bool wasBelow   = false
+    var int  crossedAgo = -1
+    bool res = false
+    if na(a) or na(b)
+        crossedAgo := -1
+        wasBelow   := false
+    else if b > a
+        if wasBelow
+            crossedAgo := crossedAgo + 1
+            res := crossedAgo == 0
+    else if b == a
+        crossedAgo := -1
+    else
+        crossedAgo := -1
+        wasBelow   := true
+    res
+
+f_member_state(bool entryEvt, bool exitEvt) =>
+    var bool st = false
+    bool goLong = entryEvt and not exitEvt
+    bool goFlat = exitEvt and not entryEvt
+    st := goLong ? true : goFlat ? false : st
+    st
+
+// ------------------------------------------------------ member indicators ---
+// --- member 1: TEMA(4,143,106) -------------------------------------
+m1_ema1 = f_ema_vbt(close, 4)
+m1_ema2 = f_ema_vbt(close, 143)
+m1_ema3 = f_ema_vbt(close, 106)
+m1_up12 = f_up(m1_ema1, m1_ema2)
+m1_up13 = f_up(m1_ema1, m1_ema3)
+m1_up23 = f_up(m1_ema2, m1_ema3)
+m1_dn12 = f_dn(m1_ema1, m1_ema2)
+m1_dn13 = f_dn(m1_ema1, m1_ema3)
+m1_dn23 = f_dn(m1_ema2, m1_ema3)
+m1Entry = m1_up12 or m1_up13 or m1_up23
+m1Exit  = m1_dn12 or m1_dn13 or m1_dn23
+// --- member 2: MACD(16,26,9) ---------------------------------------
+// TA-Lib alignment: the fast leg starts at research bar (slow - fast) so both
+// seed windows end on the same bar, and nothing is emitted until the signal
+// leg is valid.
+m2_macdRaw  = f_ema_seeded_from(close, 16, 10) - f_ema_seeded(close, 26)
+m2_sigLine  = f_ema_seeded(m2_macdRaw, 9)
+m2_macdLine = na(m2_sigLine) ? na : m2_macdRaw
+m2_upCross = f_up(m2_macdLine, m2_sigLine)
+m2_dnCross = f_dn(m2_macdLine, m2_sigLine)
+m2Entry = m2_upCross
+m2Exit  = m2_dnCross
+
+// -------------------------------------------------------------- raw signal --
+// AND on the member STATES, not on their events. Each member's RAW long/flat
+// state is reconstructed first (entry -> long, exit -> flat, and a bar carrying
+// BOTH holds the previous state -- no entry or exit precedence), the states are
+// intersected, and transitions of the intersection become the ensemble's RAW
+// events. `entry_A and entry_B` would be wrong: entries are events and two
+// members rarely fire on the same bar.
+m1State = f_member_state(m1Entry, m1Exit)
+m2State = f_member_state(m2Entry, m2Exit)
+combinedState = m1State and m2State
+prevState     = combinedState[1]      // bool[1] is already false on bar 0
+rawEntry = combinedState and not prevState
+rawExit  = not combinedState and prevState
+
+// ------------------------------------------------------- executable signal --
+// bool cannot be na in Pine v6; bool[1] is already false on the first bar.
+// ONE shift, applied to the already-combined ensemble signal.
+execEntry = rawEntry[1]
+execExit  = rawExit[1]
+
+// A bar carrying both is ignored, matching vectorbt's default conflict_mode.
+conflict  = execEntry and execExit
+doEnter   = execEntry and not conflict and tradingOn
+doExit    = execExit  and not conflict and tradingOn
+
+// ----------------------------------------------------------------- orders ---
+// Long only, no pyramiding. The BUY / SELL arrows are TradingView's NATIVE order
+// markers from strategy.entry / strategy.close -- there is no plotshape anywhere
+// in this script, so each actual entry and exit is drawn exactly once.
+// Alerts: create an alert on this strategy, choose "Order fills only", and put
+// {{strategy.order.alert_message}} in the message box.
+if doEnter and strategy.position_size == 0
+    strategy.entry("BUY", strategy.long, comment = "BUY",
+         alert_message = "QQQ B14 AND_STATE (TEMA AND MACD): BUY")
+if doExit and strategy.position_size > 0
+    strategy.close("BUY", comment = "SELL",
+         alert_message = "QQQ B14 AND_STATE (TEMA AND MACD): SELL")
+
+// Tint the signal bar; native order markers show fills. Entry tint takes precedence on conflicts.
+bgcolor(rawEntry ? color.new(#2dd4bf, 80) : rawExit ? color.new(#f85149, 80) : na,
+     title = "RAW ensemble signal")
+
+// ------------------------------------------------------------------ plots ---
+// TEMA(4,143,106)
+plot(m1_ema1, title = "EMA1 (4)", color = color.new(#2dd4bf, 0), linewidth = 2)
+plot(m1_ema2, title = "EMA2 (143)", color = color.new(#58a6ff, 0), linewidth = 1)
+plot(m1_ema3, title = "EMA3 (106)", color = color.new(#e3b341, 0), linewidth = 1)
+// MACD(16,26,9) is an oscillator: its series stays in the Data
+// Window so it cannot distort the price scale, and the bars where
+// it fires are tinted instead.
+// hline(0, title = "zero", color = color.new(#30363d, 0))   (threshold, omitted on the price scale)
+plot(m2_macdLine, title = "MACD (16,26)", color = color.new(#2dd4bf, 0), linewidth = 2, display = display.data_window)
+plot(m2_sigLine,  title = "signal (9)",   color = color.new(#e3b341, 0), linewidth = 1, display = display.data_window)
+plot(m2_macdLine - m2_sigLine, title = "histogram", style = plot.style_columns,
+     color = color.new(m2_macdLine - m2_sigLine >= 0 ? #2dd4bf : #f85149, 55), display = display.data_window)
+bgcolor(m2Entry ? color.new(#2dd4bf, 85) : m2Exit ? color.new(#f85149, 85) : na, title = "MACD signal")
+
+// ------------------------------------------------------------------ table ---
+tfOK  = timeframe.period == "1D"
+var table t = table.new(position.top_right, 2, 13,
+     border_color = #30363d, border_width = 1, frame_color = #30363d, frame_width = 1)
+
+f_row(int r, string k, string v, color vc) =>
+    table.cell(t, 0, r, k, text_color = #8b949e, text_size = size.small,
+         text_halign = text.align_left,  bgcolor = #161b22)
+    table.cell(t, 1, r, v, text_color = vc, text_size = size.small,
+         text_halign = text.align_right, bgcolor = #161b22)
+
+// Filled once at initialisation -- every value is frozen export text taken from
+// the official payload. No selection metric is computed inside Pine.
+if barstate.isfirst
+    table.cell(t, 0, 0, "QQQ - BORUTA v1.4", text_color = #58a6ff, text_size = size.normal,
+         text_halign = text.align_left, bgcolor = #11161d)
+    table.cell(t, 1, 0, "PYTHON OFFICIAL", text_color = #8b949e, text_size = size.small,
+         text_halign = text.align_right, bgcolor = #11161d)
+    f_row(1, "Logic", "AND_STATE", #c9d1d9)
+    f_row(2, "Members", "TEMA / MACD", #c9d1d9)
+    f_row(3, "Params", "TEMA(4,143,106) AND MACD(16,26,9)", #c9d1d9)
+    f_row(4, "Model src", "QQQ  (frozen)", #c9d1d9)
+    f_row(5, "IS Sharpe", "1.092", #2dd4bf)
+    f_row(6, "OOS Sharpe", "0.856", #2dd4bf)
+    f_row(7, "OOS Return", "29.44%", #2dd4bf)
+    f_row(8, "OOS Max DD", "-10.32%", #e3b341)
+    f_row(9, "OOS Trades", "21", #c9d1d9)
+    f_row(10, "Boruta", "62 / ACCEPTABLE", #c9d1d9)
+    f_row(11, "Sensitivity", "MED  (0/6 HIGH)", #c9d1d9)
+    table.cell(t, 0, 12, tfOK ? "Timeframe 1D" : "WARNING - EXPECTED 1D",
+         text_color = tfOK ? #8b949e : #f85149, text_size = size.small,
+         text_halign = text.align_left, bgcolor = tfOK ? #11161d : #3d1d1d)
+    table.cell(t, 1, 12, tfOK ? "run qqq_showcase" : "chart is " + timeframe.period,
+         text_color = tfOK ? #8b949e : #f85149, text_size = size.small,
+         text_halign = text.align_right, bgcolor = tfOK ? #11161d : #3d1d1d)
+
+// ============================================================================
+//  Exporter cross-check (python, same cached bars, frozen params):
+//    ensemble RAW entries 55   RAW exits 54
+//    delayed entry signals 55   delayed exit signals 54
+//  Official QQQ / AND_STATE: IS Sharpe 1.0922  OOS Sharpe 0.8555
+//    Boruta 62/ACCEPTABLE  OOS trades 21
+//    sensitivity MED (0/6 HIGH)
+// ============================================================================
